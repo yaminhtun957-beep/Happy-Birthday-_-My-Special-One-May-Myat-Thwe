@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Dearest One 🌸</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      text-align: center;
+    }
+    h1 {
+      margin: 20px 0;
+      color: #ff2e7e;
+      font-size: 28px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    .balloons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .balloon {
+      width: 90px;
+      height: 120px;
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      cursor: pointer;
+      box-shadow: inset -5px -8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease, opacity 0.5s ease;
+      animation: float 3s ease-in-out infinite;
+    }
+    .balloon.popped {
+      transform: scale(0);
+      opacity: 0;
+    }
+    .string {
+      width: 2px;
+      height: 50px;
+      background: #555;
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .messages {
+      margin-top: 20px;
+      color: #333;
+      font-size: 18px;
+    }
+    .message-line {
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      margin: 6px 0;
+    }
+    .message-line.visible {
+      opacity: 1;
+    }
+    #final-message {
+      display: none;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.7);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+    #final-message.show {
+      display: block;
+      animation: fadeIn 1s ease forwards;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday, My Dearest One 🌸 May Myat Thwe 🎉</h1>
+  <audio id="bgMusic" src="happy-birthday-254480.mp3" autoplay loop></audio>
+  <div class="balloons" id="balloons"></div>
+  <div class="messages" id="messages"></div>
+  <div id="final-message">
+    I hope today is filled with the happiness you deserve —<br>
+    laughter,<br>
+    sweet memories,<br>
+    and maybe a little extra cake too 🎂💕<br>
+    May this new year of your life<br>
+    be full of love, calm moments,<br>
+    and beautiful surprises.
+  </div>
+
+  <script>
+    const messages = [
+      "I hope today is filled with the happiness you deserve —",
+      "laughter,",
+      "sweet memories,",
+      "and maybe a little extra cake too 🎂💕",
+      "May this new year of your life",
+      "be full of love, calm moments,",
+      "and beautiful surprises."
+    ];
+
+    const balloonColors = ["#ff9bb5", "#ffc3bf", "#ffd9b3", "#fff1a8", "#c9f7b9", "#bfe7ff", "#d4c6ff"];
+    const balloonsDiv = document.getElementById("balloons");
+    const messagesDiv = document.getElementById("messages");
+    const finalMessage = document.getElementById("final-message");
+
+    // Create message lines
+    messages.forEach((msg) => {
+      const p = document.createElement("div");
+      p.className = "message-line";
+      p.innerText = msg;
+      messagesDiv.appendChild(p);
+    });
+
+    let poppedCount = 0;
+
+    // Create balloons
+    for (let i = 0; i < 7; i++) {
+      const balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.backgroundColor = balloonColors[i % balloonColors.length];
+      balloon.innerHTML = '<div class="string"></div>';
+      balloonsDiv.appendChild(balloon);
+
+      balloon.addEventListener("click", () => {
+        if (balloon.classList.contains("popped")) return;
+        balloon.classList.add("popped");
+
+        // Show message
+        const msg = document.querySelectorAll(".message-line")[poppedCount];
+        if (msg) msg.classList.add("visible");
+
+        poppedCount++;
+        if (poppedCount === 7) {
+          setTimeout(() => {
+            finalMessage.classList.add("show");
+          }, 800);
+        }
+      });
+    }
+  </script>
+
+<!-- Added by assistant: placeholder happy birthday audio -->
+<audio id="bg-music" src="happy-birthday.mp3" loop></audio>
+<div style="margin-top:10px;">
+  
+  
+</div>
+<!-- End assistant addition -->
+</body>
+</html>
